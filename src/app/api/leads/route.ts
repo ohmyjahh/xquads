@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { postToRaxoLabs } from '@/lib/raxo-labs';
 
 interface LeadPayload {
   name: string;
@@ -80,9 +81,10 @@ export async function POST(req: NextRequest) {
 
     const payload: LeadPayload = { name, email, phone: normalizedPhone, area, downloadName };
 
-    const [sheetsResult, geneResult] = await Promise.allSettled([
+    const [sheetsResult, geneResult, raxoLabsResult] = await Promise.allSettled([
       postToSheets(payload),
       postToGene(payload),
+      postToRaxoLabs(payload),
     ]);
 
     if (sheetsResult.status === 'rejected') {
@@ -90,6 +92,9 @@ export async function POST(req: NextRequest) {
     }
     if (geneResult.status === 'rejected') {
       console.error('GENE webhook failed:', geneResult.reason);
+    }
+    if (raxoLabsResult.status === 'rejected') {
+      console.error('RAXO Labs webhook failed:', raxoLabsResult.reason);
     }
 
     return NextResponse.json({ ok: true });
