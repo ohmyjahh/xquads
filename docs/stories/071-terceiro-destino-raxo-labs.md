@@ -1,6 +1,6 @@
 # Story 071 — 3º destino da rota `/api/leads`: enviar o lead também ao CRM da RAXO Labs
 
-**Status:** InReview
+**Status:** Done — aguardando deploy autorizado
 **Repositório:** xquads (cross-repo; espelho de rastreio em `raxo-tech/docs/stories/4.2.story.md`)
 **Owner sugerido:** Relay (automation-integration-engineer) · **QA:** Vera (qa-engineer)
 **Criada por:** Tempo (project-manager), 2026-10-13, por handoff do Atlas
@@ -19,7 +19,7 @@ O que **não muda**, de jeito nenhum:
 
 ## Por que nada quebra
 
-- O 3º POST roda **em paralelo** aos outros dois e tem `AbortSignal.timeout(3000)`. Se o CRM estiver fora do ar, lento ou com segredo errado, a rota só registra `console.error` e responde igual. A planilha continua sendo a rede de segurança: a reconciliação diária do CRM (story 4.3 do raxo-tech) recupera o lead em até 24 h.
+- O 3º POST roda **depois da resposta** (`after()`, DEC-BS-24) e tem `AbortSignal.timeout(3000)`. Se o CRM estiver fora do ar, lento ou com segredo errado, o `after` só registra `console.error` e responde igual. A planilha continua sendo a rede de segurança: a reconciliação diária do CRM (story 4.3 do raxo-tech) recupera o lead em até 24 h.
 - Sem `RAXO_LABS_LEADS_URL` ou `RAXO_LABS_LEADS_SECRET`, o destino é ignorado. Ou seja, o código pode subir **antes** de as env vars existirem no Vercel.
 
 ## Contrato (definido na story 4.1 do raxo-tech)
@@ -41,13 +41,13 @@ A chave padronizada é `origem` (recomendação 8 do QA no PRD §4.5.1). O corpo
 
 ## Critérios de Aceite
 
-- **AC1** — Nova função `postToRaxoLabs(payload)` em arquivo próprio (`src/lib/raxo-labs.ts`), chamada no **mesmo** `Promise.allSettled` de `postToSheets` e `postToGene`.
+- **AC1** — Nova função `postToRaxoLabs(payload)` em arquivo próprio (`src/lib/raxo-labs.ts`), agendada com `after()` (DEC-BS-24); `postToSheets` e `postToGene` ficam no `Promise.allSettled` como estavam.
 - **AC2** — O POST usa `AbortSignal.timeout(3000)`. Falha, timeout ou status ≠ 2xx gera só `console.error` com o **domínio** do e-mail (nunca e-mail completo, telefone ou nome) e nunca altera a resposta.
 - **AC3** — Assinatura conforme o contrato: HMAC-SHA256 de `timestamp + "." + corpo` com o **mesmo texto** que vai no `body` (assinar a string, não reserializar o objeto). `event_key` = `crypto.randomUUID()` por requisição; `occurred_at` = ISO UTC do mesmo instante.
 - **AC4** — Env vars `RAXO_LABS_LEADS_URL` e `RAXO_LABS_LEADS_SECRET`; ausência de qualquer uma → `console.warn` e destino ignorado, como os outros dois. Nenhum segredo no código; `.env.example` (se existir) lista as duas sem valor.
 - **AC5** — Os corpos de `postToSheets` e `postToGene` ficam **byte a byte** iguais ao atual (teste que compara o JSON gerado antes × depois, incluindo a ordem das chaves). *Nota:* o campo `date` do Sheets usa `new Date()`; o teste congela o relógio (`vi.useFakeTimers`/`setSystemTime`) para a comparação ser determinística.
 - **AC6** — **Teste obrigatório (NFR-XQ-02):** com o CRM fora do ar (URL inválida, resposta 500 e timeout de 3 s simulado), Sheets e GENE recebem e a rota responde `200 { ok: true }`. Com o CRM no ar, o lead chega aos 3 destinos.
-- **AC7** — Latência: com o CRM respondendo normalmente, a rota não fica mais lenta de forma perceptível (os três POSTs em paralelo); no pior caso o acréscimo é ≤ 3 s (timeout).
+- **AC7** — Latência (revisto por DEC-BS-24): o 3º destino roda em `after()` do `next/server`, **depois** da resposta; o CRM não adiciona nenhum tempo à resposta ao formulário, nem no pior caso. O timeout de 3 s continua dentro do `after`. Sheets e GENE seguem no `Promise.allSettled`.
 - **AC8** — Validações atuais preservadas: requisição sem nome/e-mail/telefone continua `400` e **não** chama nenhum destino; telefone curto continua `400`; requisição sem `area` continua `200` (retrocompatibilidade da Story 066).
 - **AC9** — Testes automatizados: o repo não tem runner de testes. Adicionar `vitest` como devDependency com **versão exata** (registrar o motivo no Dev Agent Record) e `npm test`, cobrindo AC3, AC5, AC6 e AC8 com `fetch` mockado. Alternativa aceitável se o dono preferir não adicionar dependência: script `node --test` com o mesmo escopo.
 - **AC10** — `npm run build` verde e lint limpo. Nenhuma alteração nos componentes `LeadGate`/`LeadForm` nem nas páginas.
@@ -112,3 +112,10 @@ A chave padronizada é `origem` (recomendação 8 do QA no PRD §4.5.1). O corpo
 4. Erro do 3º destino é relançado sem PII (domínio do e-mail + tipo do erro) e logado pelo `allSettled`.
 
 **Pendências:** AC11 (deploy só com OK do Rafa, depois de 4.1 publicada; env vars no Vercel; segredo = `LEADS_ROUTE_HMAC_SECRET` do CRM). Gate: Vera.
+
+## QA Results
+
+**Gate 2026-10-13 (Vera): CONCERNS** (commit `91c132f`; canônico em `raxo-tech/docs/qa/gates/4.2-071-gate.md`). Reexecutado em worktree limpo: 15/15 testes (2 pulam sem o raxo-tech, 15/15 com ele), tsc e build OK em Node 24 e 22, gitleaks limpo. O diff de `route.ts` contra a main só adiciona o 3º destino: resposta ao cliente, corpos de Sheets e GENE, validações e log permanecem idênticos; timeout 3 s, `allSettled` e skip sem env provados. `@types/node` 22.20.5 (só tipos) e vitest (devDependency) não afetam o build. Riscos residuais: (1) a resposta aguarda o allSettled, então com o CRM travado pode demorar até ~3 s a mais; (2) Node do projeto Vercel não confirmado (vitest pede 22.12+, mas só em dev). AC11 (deploy) NÃO executado: só com OK do Rafa, 4.1 publicada e as 2 env vars no Vercel.
+| 2026-10-13 | 0.4 | **DEC-BS-24 (Atlas), por gate da Vera (Q071-01):** 3º destino movido para `after()` (Next 16.1.6, `next/server`); AC7 reescrito. Sheets/GENE e a resposta inalterados. Testes: CRM pendurado não atrasa a resposta, CRM só chamado após a resposta, `after()` indisponível não quebra, 400 não agenda. 18 testes, tsc, build e eslint OK | Relay (automation-integration-engineer) |
+
+**Dev Agent Record (rodada 2):** `after` existe no Next 16.1.6, então não foi preciso `@vercel/functions`. Nos testes, `next/server.after` é mockado (fila + `flushAfter`), porque fora de um request real ele lançaria. Se `after()` lançar ao agendar, a rota loga e responde igual. Pendências: Q071-02 (confirmar Node do projeto Vercel antes do deploy, tarefa do Rafa) e AC11.

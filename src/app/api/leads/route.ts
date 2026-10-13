@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { postToRaxoLabs } from '@/lib/raxo-labs';
 
 interface LeadPayload {
@@ -81,10 +81,23 @@ export async function POST(req: NextRequest) {
 
     const payload: LeadPayload = { name, email, phone: normalizedPhone, area, downloadName };
 
-    const [sheetsResult, geneResult, raxoLabsResult] = await Promise.allSettled([
+    // 3º destino (RAXO Labs) roda DEPOIS da resposta (DEC-BS-24): nunca atrasa o formulário.
+    // O timeout de 3 s fica dentro de postToRaxoLabs; falha só vira log.
+    try {
+      after(async () => {
+        try {
+          await postToRaxoLabs(payload);
+        } catch (err) {
+          console.error('RAXO Labs webhook failed:', err);
+        }
+      });
+    } catch (err) {
+      console.error('RAXO Labs after() not scheduled:', err);
+    }
+
+    const [sheetsResult, geneResult] = await Promise.allSettled([
       postToSheets(payload),
       postToGene(payload),
-      postToRaxoLabs(payload),
     ]);
 
     if (sheetsResult.status === 'rejected') {
@@ -92,9 +105,6 @@ export async function POST(req: NextRequest) {
     }
     if (geneResult.status === 'rejected') {
       console.error('GENE webhook failed:', geneResult.reason);
-    }
-    if (raxoLabsResult.status === 'rejected') {
-      console.error('RAXO Labs webhook failed:', raxoLabsResult.reason);
     }
 
     return NextResponse.json({ ok: true });
