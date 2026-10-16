@@ -23,11 +23,10 @@ function normalizePhoneBR(raw: string): string {
 async function postToSheets(payload: LeadPayload) {
   const url = process.env.GOOGLE_SHEETS_WEBHOOK;
   if (!url) {
-    console.warn('GOOGLE_SHEETS_WEBHOOK not set, skipping Sheets write');
-    return;
+    throw new Error('GOOGLE_SHEETS_WEBHOOK not set');
   }
 
-  await fetch(url, {
+  const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain' },
     body: JSON.stringify({
@@ -41,16 +40,16 @@ async function postToSheets(payload: LeadPayload) {
       area: payload.area ?? '',
     }),
   });
+  if (!res.ok) throw new Error(`Sheets responded ${res.status}`);
 }
 
 async function postToGene(payload: LeadPayload) {
   const url = process.env.GENE_WEBHOOK_URL;
   if (!url) {
-    console.warn('GENE_WEBHOOK_URL not set, skipping GENE write');
-    return;
+    throw new Error('GENE_WEBHOOK_URL not set');
   }
 
-  await fetch(url, {
+  const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -60,6 +59,12 @@ async function postToGene(payload: LeadPayload) {
       area: payload.area ?? '',
     }),
   });
+  if (!res.ok) throw new Error(`GENE responded ${res.status}`);
+}
+
+/** Loga so o motivo da falha (sem dados pessoais do lead). */
+function reasonOf(r: PromiseRejectedResult): string {
+  return r.reason instanceof Error ? r.reason.message : 'unknown';
 }
 
 export async function POST(req: NextRequest) {
@@ -80,21 +85,44 @@ export async function POST(req: NextRequest) {
 
     const payload: LeadPayload = { name, email, phone: normalizedPhone, area, downloadName };
 
+    // Identificador opaco para correlacionar logs sem expor email/telefone.
+    const leadId = crypto.randomUUID().slice(0, 8);
+    const source = downloadName ?? 'xquads';
+
     const [sheetsResult, geneResult] = await Promise.allSettled([
       postToSheets(payload),
       postToGene(payload),
     ]);
 
+    const failed: Array<'sheets' | 'gene'> = [];
     if (sheetsResult.status === 'rejected') {
-      console.error('Sheets webhook failed:', sheetsResult.reason);
+      failed.push('sheets');
+      console.error(`[leads] lead=${leadId} source=${source} sheets failed: ${reasonOf(sheetsResult)}`);
     }
     if (geneResult.status === 'rejected') {
-      console.error('GENE webhook failed:', geneResult.reason);
+      failed.push('gene');
+      console.error(`[leads] lead=${leadId} source=${source} gene failed: ${reasonOf(geneResult)}`);
+    }
+
+    if (failed.length === 2) {
+      console.error(`[leads] lead=${leadId} source=${source} LOST: all destinations failed`);
+      return NextResponse.json(
+        { ok: false, error: 'destinations_unavailable' },
+        { status: 503 }
+      );
+    }
+
+    if (failed.length === 1) {
+      return NextResponse.json({ ok: true, partial: failed });
     }
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error('API /leads error:', err);
-    return NextResponse.json({ ok: true });
+    const msg = err instanceof Error ? err.message : 'unknown';
+    console.error(`API /leads error: ${msg}`);
+    if (err instanceof SyntaxError) {
+      return NextResponse.json({ error: 'JSON invalido' }, { status: 400 });
+    }
+    return NextResponse.json({ ok: false, error: 'internal_error' }, { status: 500 });
   }
 }
