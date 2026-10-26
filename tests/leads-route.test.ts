@@ -23,11 +23,11 @@ const FROZEN = new Date('2026-10-13T15:30:45.000Z'); // 12:30:45 em America/Sao_
 
 // Corpos de referência gerados pelo código ANTERIOR à story 071 (relógio congelado).
 const SHEETS_BODY_FULL =
-  '{"name":"Ana","email":"ana@x.com","phone":"5585999991234","download":"guia","date":"13/10/2026, 12:30:45","area":"Saúde"}';
+  '{"name":"Ana","email":"ana@x.com","phone":"5585999991234","download":"guia","date":"13/10/2026, 12:30:45","area":"Saúde","faturamento":"De R$ 20 mil a R$ 50 mil"}';
 const SHEETS_BODY_MIN =
-  '{"name":"Ana","email":"ana@x.com","phone":"5585999991234","download":"xquads","date":"13/10/2026, 12:30:45","area":""}';
-const GENE_BODY_FULL = '{"name":"Ana","phone":"5585999991234","email":"ana@x.com","area":"Saúde"}';
-const GENE_BODY_MIN = '{"name":"Ana","phone":"5585999991234","email":"ana@x.com","area":""}';
+  '{"name":"Ana","email":"ana@x.com","phone":"5585999991234","download":"xquads","date":"13/10/2026, 12:30:45","area":"","faturamento":""}';
+const GENE_BODY_FULL = '{"name":"Ana","phone":"5585999991234","email":"ana@x.com","area":"Saúde","faturamento":"De R$ 20 mil a R$ 50 mil"}';
+const GENE_BODY_MIN = '{"name":"Ana","phone":"5585999991234","email":"ana@x.com","area":"","faturamento":""}';
 
 type Call = { url: string; init: RequestInit };
 let calls: Call[];
@@ -79,7 +79,7 @@ afterEach(() => {
   delete process.env.RAXO_LABS_LEADS_SECRET;
 });
 
-const full = { name: 'Ana', email: 'ana@x.com', phone: '(85) 99999-1234', area: 'Saúde', downloadName: 'guia' };
+const full = { name: 'Ana', email: 'ana@x.com', phone: '(85) 99999-1234', area: 'Saúde', faturamento: 'De R$ 20 mil a R$ 50 mil', downloadName: 'guia' };
 const min = { name: 'Ana', email: 'ana@x.com', phone: '85999991234' };
 
 describe('AC5 - Sheets e GENE byte a byte', () => {
@@ -113,6 +113,7 @@ describe('AC3/AC4 - POST ao CRM', () => {
       phone: '5585999991234',
       origem: 'guia',
       area: 'Saúde',
+      faturamento: 'De R$ 20 mil a R$ 50 mil',
     });
     expect(parsed.rows[0].event_key).toMatch(/^[0-9a-f-]{36}$/);
     expect(h['X-Raxo-Key-Id']).toBe('route');
@@ -127,6 +128,7 @@ describe('AC3/AC4 - POST ao CRM', () => {
     const [a, b] = crmCalls().map((c) => JSON.parse(c.init.body as string).rows[0]);
     expect(a.origem).toBe('xquads');
     expect(a.area).toBeNull();
+    expect(a.faturamento).toBeNull();
     expect(a.event_key).not.toBe(b.event_key);
   });
   it('usa AbortSignal.timeout(3000)', async () => {

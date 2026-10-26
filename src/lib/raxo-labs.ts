@@ -16,6 +16,7 @@ export interface RaxoLabsLead {
   email: string;
   phone: string;
   area?: string;
+  faturamento?: string;
   downloadName?: string;
 }
 
@@ -36,6 +37,7 @@ export function buildRaxoLabsBody(payload: RaxoLabsLead, now: Date, eventKey: st
         phone: payload.phone,
         origem: payload.downloadName ?? 'xquads',
         area: payload.area ?? null,
+        faturamento: payload.faturamento ?? null,
       },
     ],
   });
