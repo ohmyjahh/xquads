@@ -16,6 +16,6 @@ Páginas isca novas no molde das -bf no ar (conteúdo liberado, sem formulário 
 
 ## Checklist
 - [x] codigos, upgrade e editar testados a 390 e 1440
-- [ ] claude-skill-bf (aguarda a skill em garimpo/iscas/claude-skill/)
+- [x] claude-skill-bf testada (skill do Animador: public/skills/stickman-animation.zip e exemplo-stickman-duel.mp4)
 - [ ] QA
 - [ ] Alfa libera o deploy
