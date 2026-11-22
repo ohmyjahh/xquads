@@ -54,7 +54,7 @@ const CFG: IscaConfig = {
     {
       type: "notice",
       label: "Cuidados:",
-      text: "não cole senha nem dados de cartão no chat, e confira tudo com a companhia aérea. O modo work e o ChatGPT agir no site da companhia vêm do vídeo de referência, sem documentação oficial da OpenAI, e o resultado não é garantido.",
+      text: "não cole senha nem dados de cartão no chat, e confira tudo com a companhia aérea. O modo Work é um recurso do ChatGPT descrito na ajuda da OpenAI. Que o ChatGPT consiga agir no site da companhia aérea e conseguir o upgrade vem do vídeo de referência, sem documentação oficial, e o resultado não é garantido.",
     },
   ],
 };

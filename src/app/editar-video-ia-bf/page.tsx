@@ -15,7 +15,7 @@ const CFG: IscaConfig = {
       type: "steps",
       title: "Passo a passo",
       items: [
-        { title: "Escolha um plano", text: "Abra o seu vídeo na Editing Room e escolha o plano (o momento) que você quer mudar." },
+        { title: "Escolha um momento do vídeo", text: "Abra o seu vídeo na Editing Room e escolha o momento (um plano da cena) que você quer mudar." },
         { title: "Escolha uma ferramenta", text: "Selecione a ferramenta para o que quer trocar: ângulo, movimento de câmera, luz, objetos ou o cenário." },
         { title: "Selecione o preset", text: "Escolha o preset da ferramenta." },
         { title: "Gere a nova versão", text: "Deixe a ferramenta gerar a nova versão do plano e confira o resultado." },
