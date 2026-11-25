@@ -297,3 +297,4 @@ AC1 build ok, rota listada · AC2 `LeadGate source="redesocial-page"` 274-283 ·
 - LOW, linhas 268-271 e DoD desta story: o bloco de QA anterior e as linhas de Change Log "Validado em produção ... Status → Done" ficaram misturados ao fim do arquivo e contradizem o Status InReview da revisão. Higiene de documento, sem efeito no código. Pendências reais de DoD: conferência no navegador da revisão e publicação.
 
 | 2026-11-25 | @raxos (orquestrador) | Revisão conferida em Chrome headless (390 px e 1280 px): status 200, zero erro de console, zero termo da skill antiga e zero travessão no texto renderizado, link da coleção presente 4 vezes depois do gate e ausente antes dele, gate fora do localhost, 7 botões de copiar funcionando, sem rolagem lateral. Push autorizado pelo Rafa ("faça essa alteração e já pode subir") |
+| 2026-11-25 | @devops | Revisão publicada (2fe3b63) |
