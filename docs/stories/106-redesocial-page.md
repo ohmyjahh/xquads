@@ -1,6 +1,6 @@
 # Story 106: Página /redesocial, o Claude postando um vídeo por dia (coleção Awesome Opus 5.5 Videos)
 
-**Status:** InReview
+**Status:** Done
 **Epic:** Páginas de conteúdo + captura de leads (Xquads)
 **Criada em:** 2026-11-25
 
@@ -298,3 +298,4 @@ AC1 build ok, rota listada · AC2 `LeadGate source="redesocial-page"` 274-283 ·
 
 | 2026-11-25 | @raxos (orquestrador) | Revisão conferida em Chrome headless (390 px e 1280 px): status 200, zero erro de console, zero termo da skill antiga e zero travessão no texto renderizado, link da coleção presente 4 vezes depois do gate e ausente antes dele, gate fora do localhost, 7 botões de copiar funcionando, sem rolagem lateral. Push autorizado pelo Rafa ("faça essa alteração e já pode subir") |
 | 2026-11-25 | @devops | Revisão publicada (2fe3b63) |
+| 2026-11-25 | @qualidade | **Revisão validada em produção:** curl em https://www.sowsales.com.br/xquads/redesocial retorna 200, formulário (e-mail e telefone) presente, "703 prompts" 1 vez, e "yihui", "Baixe a coleção", "mattypark", "Instale esta skill", "Miftahul", "Motion Video Director", "ElevenLabs" e "npx skills" 0 vezes (conteúdo protegido não vaza). Evidência de Chrome headless do orquestrador (390 e 1280 px) conferida. Status → Done |
