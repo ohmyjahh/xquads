@@ -8,8 +8,8 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "Insta Report | Black Box IA",
-  description: "Prompt de relatório estratégico do Instagram, com o convite da Black Box IA de sexta, 27/11.",
+  title: "Insta Report",
+  description: "Prompt de relatório estratégico do Instagram.",
   robots: { index: false, follow: false },
 };
 

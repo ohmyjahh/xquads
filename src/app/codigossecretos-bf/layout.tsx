@@ -8,8 +8,8 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "Códigos secretos do ChatGPT | Black Box IA",
-  description: "Biblioteca de códigos para criar imagens no ChatGPT, com o convite da Black Box IA de sexta, 27/11.",
+  title: "Códigos secretos do ChatGPT",
+  description: "Biblioteca de códigos para criar imagens no ChatGPT.",
   robots: { index: false, follow: false },
 };
 

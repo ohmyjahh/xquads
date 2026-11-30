@@ -389,7 +389,16 @@ function BlackBoxPromosAtivo({ slug, delayMs = 6000, somenteTempo = false }: Bla
   );
 }
 
-export function BlackBoxTopBar({ slug }: { slug: string }) {
+/**
+ * Story 109: barra e bloco seguem o padrão da 108. Fora da campanha (`campanhaNoAr()` falso)
+ * não renderizam nada. A trava fica no invólucro, sem hooks; o interno continua igual.
+ */
+export function BlackBoxTopBar(props: { slug: string }) {
+  if (!campanhaNoAr()) return null;
+  return <BlackBoxTopBarAtivo {...props} />;
+}
+
+function BlackBoxTopBarAtivo({ slug }: { slug: string }) {
   return (
     <div
       className="fixed inset-x-0 top-0 z-50 border-b"
@@ -412,7 +421,12 @@ export function BlackBoxTopBar({ slug }: { slug: string }) {
 export type BlackBoxBlockVariant = "grupo" | "desconto" | "contagem";
 
 /** Card da Black Box no meio do conteúdo: a arte Revelação clicável (a variante fica só como marcador para teste). */
-export function BlackBoxBlock({ slug, variant = "desconto" }: { slug: string; variant?: BlackBoxBlockVariant }) {
+export function BlackBoxBlock(props: { slug: string; variant?: BlackBoxBlockVariant }) {
+  if (!campanhaNoAr()) return null;
+  return <BlackBoxBlockAtivo {...props} />;
+}
+
+function BlackBoxBlockAtivo({ slug, variant = "desconto" }: { slug: string; variant?: BlackBoxBlockVariant }) {
   return (
     <section aria-label="Black Box IA" data-bb-card={variant}>
       <RevelacaoArt />

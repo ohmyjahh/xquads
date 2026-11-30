@@ -19,6 +19,7 @@ import {
   BlackBoxPromos,
   BlackBoxTopBar,
 } from "@/components/black-box-promos";
+import { campanhaNoAr } from "@/lib/blackbox-campanha";
 
 const SLUG = "claudelinkedin-bf";
 
@@ -137,7 +138,7 @@ function SectionTitle({
 
 export default function ClaudeLinkedinBlackBoxPage() {
   return (
-    <div className="max-w-3xl mx-auto py-8 px-4 pt-20 pb-36 md:pb-20 space-y-12">
+    <div className={`max-w-3xl mx-auto py-8 px-4 pb-36 md:pb-20 space-y-12 ${campanhaNoAr() ? "pt-20" : ""}`}>
       <BlackBoxTopBar slug={SLUG} />
       {/* Header */}
       <div className="text-center space-y-3">
@@ -206,9 +207,11 @@ export default function ClaudeLinkedinBlackBoxPage() {
         </div>
       </section>
 
-      <div className="py-2">
-        <BlackBoxBlock slug={SLUG} variant="grupo" />
-      </div>
+      {campanhaNoAr() && (
+        <div className="py-2">
+          <BlackBoxBlock slug={SLUG} variant="grupo" />
+        </div>
+      )}
 
       {/* Conteudo liberado */}
       {(
@@ -240,9 +243,11 @@ export default function ClaudeLinkedinBlackBoxPage() {
             <PromptBlock code={PROMPT_CURRICULO} copyLabel="Copiar prompt 2" />
           </section>
 
-          <div className="py-2">
-        <BlackBoxBlock slug={SLUG} variant="desconto" />
-      </div>
+          {campanhaNoAr() && (
+            <div className="py-2">
+          <BlackBoxBlock slug={SLUG} variant="desconto" />
+        </div>
+          )}
 
           {/* Passo 3 */}
           <section className="space-y-4">
@@ -276,9 +281,11 @@ export default function ClaudeLinkedinBlackBoxPage() {
             <PromptBlock code={PROMPT_VAGAS} copyLabel="Copiar prompt 4" />
           </section>
 
-          <div className="py-2">
-        <BlackBoxBlock slug={SLUG} variant="contagem" />
-      </div>
+          {campanhaNoAr() && (
+            <div className="py-2">
+          <BlackBoxBlock slug={SLUG} variant="contagem" />
+        </div>
+          )}
 
           {/* Passo 5 */}
           <section className="space-y-4">

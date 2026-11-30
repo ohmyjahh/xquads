@@ -2,6 +2,7 @@
 
 import { ArrowUpRight, Box, Github } from "lucide-react";
 import { BlackBoxBlock, BlackBoxPromos, BlackBoxTopBar } from "@/components/black-box-promos";
+import { campanhaNoAr } from "@/lib/blackbox-campanha";
 
 const SLUG = "playcanvas-bf";
 const ACCENT = "#D9962B";
@@ -25,7 +26,7 @@ export default function PlayCanvasBlackBoxPage() {
     <div className="min-h-screen pb-36 md:pb-20" style={{ backgroundColor: "#121214", color: "#FAFAFA" }}>
       <BlackBoxTopBar slug={SLUG} />
 
-      <div className="mx-auto max-w-3xl space-y-8 px-4 pt-20">
+      <div className={`mx-auto max-w-3xl space-y-8 px-4 ${campanhaNoAr() ? "pt-20" : "pt-4"}`}>
         <header className="space-y-3 pt-4 text-center">
           <div
             className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium"

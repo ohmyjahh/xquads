@@ -17,6 +17,7 @@ import {
   BlackBoxPromos,
   BlackBoxTopBar,
 } from "@/components/black-box-promos";
+import { campanhaNoAr } from "@/lib/blackbox-campanha";
 
 const SLUG = "emprego-bf";
 
@@ -111,7 +112,7 @@ function Tip({ children }: { children: React.ReactNode }) {
 
 export default function EmpregoBlackBoxPage() {
   return (
-    <div className="max-w-3xl mx-auto py-8 px-4 pt-20 pb-36 md:pb-20 space-y-12">
+    <div className={`max-w-3xl mx-auto py-8 px-4 pb-36 md:pb-20 space-y-12 ${campanhaNoAr() ? "pt-20" : ""}`}>
       <BlackBoxTopBar slug={SLUG} />
       {/* ============ HEADER ============ */}
       <div className="text-center space-y-3">
@@ -147,9 +148,11 @@ export default function EmpregoBlackBoxPage() {
         </p>
       </div>
 
-      <div className="py-2">
-        <BlackBoxBlock slug={SLUG} variant="grupo" />
-      </div>
+      {campanhaNoAr() && (
+        <div className="py-2">
+          <BlackBoxBlock slug={SLUG} variant="grupo" />
+        </div>
+      )}
 
       {/* ============ CONTEÚDO DESBLOQUEADO ============ */}
       {(
@@ -215,9 +218,11 @@ export default function EmpregoBlackBoxPage() {
             <CodeBlock code={PROMPT_CURRICULO} />
           </div>
 
-          <div className="py-2">
-        <BlackBoxBlock slug={SLUG} variant="desconto" />
-      </div>
+          {campanhaNoAr() && (
+            <div className="py-2">
+          <BlackBoxBlock slug={SLUG} variant="desconto" />
+        </div>
+          )}
 
           {/* Passo 3 */}
           <div className="rounded-xl border border-[#2a2a2e] bg-[#1a1a1e] p-5 sm:p-6 space-y-3">
@@ -244,9 +249,11 @@ export default function EmpregoBlackBoxPage() {
             <CodeBlock code={PROMPT_AGENTE} />
           </div>
 
-          <div className="py-2">
-        <BlackBoxBlock slug={SLUG} variant="contagem" />
-      </div>
+          {campanhaNoAr() && (
+            <div className="py-2">
+          <BlackBoxBlock slug={SLUG} variant="contagem" />
+        </div>
+          )}
 
           {/* Passo 4 */}
           <div className="rounded-xl border border-[#2a2a2e] bg-[#1a1a1e] p-5 sm:p-6 space-y-3">

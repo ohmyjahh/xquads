@@ -7,6 +7,7 @@ import {
   BlackBoxPromos,
   BlackBoxTopBar,
 } from "@/components/black-box-promos";
+import { campanhaNoAr } from "@/lib/blackbox-campanha";
 
 const PROMPT = `Acesse o Windsor.ai e conecte-se aos dados do meu perfil do Instagram. Com base nos dados disponiveis, gere um relatorio estrategico completo seguindo esta estrutura:
 
@@ -55,7 +56,7 @@ export default function InstaBlackBoxPage() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto py-8 px-4 pt-20 pb-36 md:pb-20 space-y-8">
+    <div className={`max-w-3xl mx-auto py-8 px-4 pb-36 md:pb-20 space-y-8 ${campanhaNoAr() ? "pt-20" : ""}`}>
       <BlackBoxTopBar slug={SLUG} />
       {/* Header */}
       <div className="text-center space-y-3">
@@ -73,9 +74,11 @@ export default function InstaBlackBoxPage() {
         </p>
       </div>
 
-      <div className="py-2">
-        <BlackBoxBlock slug={SLUG} variant="grupo" />
-      </div>
+      {campanhaNoAr() && (
+        <div className="py-2">
+          <BlackBoxBlock slug={SLUG} variant="grupo" />
+        </div>
+      )}
 
       {/* Como usar */}
       <div className="rounded-xl border border-[#2a2a2e] bg-[#1a1a1e] p-5 space-y-3">
@@ -93,9 +96,11 @@ export default function InstaBlackBoxPage() {
         </ol>
       </div>
 
-      <div className="py-2">
-        <BlackBoxBlock slug={SLUG} variant="desconto" />
-      </div>
+      {campanhaNoAr() && (
+        <div className="py-2">
+          <BlackBoxBlock slug={SLUG} variant="desconto" />
+        </div>
+      )}
 
       {/* Prompt */}
       <div className="space-y-3">
@@ -128,9 +133,11 @@ export default function InstaBlackBoxPage() {
         </div>
       </div>
 
-      <div className="py-2">
-        <BlackBoxBlock slug={SLUG} variant="contagem" />
-      </div>
+      {campanhaNoAr() && (
+        <div className="py-2">
+          <BlackBoxBlock slug={SLUG} variant="contagem" />
+        </div>
+      )}
 
       {/* Footer */}
       <p className="text-center text-xs text-[#555]">

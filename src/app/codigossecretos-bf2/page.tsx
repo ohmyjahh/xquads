@@ -8,6 +8,7 @@ import {
   BlackBoxTopBar,
   type BlackBoxBlockVariant,
 } from "@/components/black-box-promos";
+import { campanhaNoAr } from "@/lib/blackbox-campanha";
 
 const SLUG = "codigossecretos-bf2";
 const ACCENT = "#D9962B";
@@ -154,7 +155,7 @@ export default function CodigosSecretosBlackBox2Page() {
     <div className="min-h-screen pb-36 md:pb-20" style={{ backgroundColor: "#0E0904", color: CREAM }}>
       <BlackBoxTopBar slug={SLUG} />
 
-      <div className="mx-auto max-w-5xl space-y-12 px-4 pt-20">
+      <div className={`mx-auto max-w-5xl space-y-12 px-4 ${campanhaNoAr() ? "pt-20" : "pt-4"}`}>
         <header className="space-y-4 pt-4 text-center">
           <div
             className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium"
@@ -289,7 +290,7 @@ export default function CodigosSecretosBlackBox2Page() {
                       <div className="grid gap-3 sm:grid-cols-2">{items.map(card)}</div>
                     )}
                     {/* Card só entra depois de um trecho com códigos, para nunca empilhar dois cards seguidos. */}
-                    {variant && items.length > 0 && (
+                    {variant && items.length > 0 && campanhaNoAr() && (
                       <div className="py-6">
                         <BlackBoxBlock slug={SLUG} variant={variant} />
                       </div>

@@ -8,8 +8,8 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "Claude responde seus directs | Black Box IA",
-  description: "Claude responde seus directs, com o convite da Black Box IA de sexta, 27/11.",
+  title: "Claude responde seus directs",
+  description: "Claude responde seus directs.",
   robots: { index: false, follow: false },
 };
 

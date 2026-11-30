@@ -8,6 +8,7 @@ import {
   BlackBoxTopBar,
   type BlackBoxBlockVariant,
 } from "@/components/black-box-promos";
+import { campanhaNoAr } from "@/lib/blackbox-campanha";
 
 const SLUG = "produtividade-bf";
 const ACCENT = "#818CF8";
@@ -436,7 +437,7 @@ export default function ProdutividadeBlackBoxPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl space-y-10 pb-36 pt-14 text-white md:pb-20">
+    <div className={`mx-auto max-w-3xl space-y-10 pb-36 text-white md:pb-20 ${campanhaNoAr() ? "pt-14" : ""}`}>
       <BlackBoxTopBar slug={SLUG} />
 
       <header className="space-y-5 pt-6 text-center">
@@ -552,7 +553,7 @@ export default function ProdutividadeBlackBoxPage() {
                       {items.map(cardItem)}
                     </div>
                   )}
-                  {variant && items.length > 0 && (
+                  {variant && items.length > 0 && campanhaNoAr() && (
                     <div className="py-6">
                       <BlackBoxBlock slug={SLUG} variant={variant} />
                     </div>

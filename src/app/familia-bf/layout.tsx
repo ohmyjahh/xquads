@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Árvore genealógica com IA | Black Box IA",
-  description: "Quatro prompts para descobrir sua árvore genealógica, com o convite da Black Box IA de sexta, 27/11.",
+  title: "Árvore genealógica com IA",
+  description: "Quatro prompts para descobrir sua árvore genealógica.",
   robots: { index: false, follow: false },
 };
 

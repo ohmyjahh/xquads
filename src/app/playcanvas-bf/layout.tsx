@@ -8,8 +8,8 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "Repositórios do PlayCanvas | Black Box IA",
-  description: "Repositórios do PlayCanvas, com o convite da Black Box IA de sexta, 27/11.",
+  title: "Repositórios do PlayCanvas",
+  description: "Repositórios do PlayCanvas.",
   robots: { index: false, follow: false },
 };
 

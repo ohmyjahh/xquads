@@ -20,6 +20,7 @@ import {
   BlackBoxPromos,
   BlackBoxTopBar,
 } from "@/components/black-box-promos";
+import { campanhaNoAr } from "@/lib/blackbox-campanha";
 
 const SLUG = "familia-bf";
 const ACCENT = "#D9A441";
@@ -134,7 +135,7 @@ function SectionTitle({
 
 export default function FamiliaBlackBoxPage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 pb-36 pt-20 space-y-12 md:pb-20">
+    <div className={`max-w-3xl mx-auto px-4 pb-36 space-y-12 md:pb-20 ${campanhaNoAr() ? "pt-20" : "pt-8"}`}>
       <BlackBoxTopBar slug={SLUG} />
 
       {/* Header */}

@@ -8,8 +8,8 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "Claude se candidata a 500 vagas no LinkedIn | Black Box IA",
-  description: "Sequência de prompts para o Claude se candidatar a vagas no LinkedIn, com o convite da Black Box IA de sexta, 27/11.",
+  title: "Claude se candidata a 500 vagas no LinkedIn",
+  description: "Sequência de prompts para o Claude se candidatar a vagas no LinkedIn.",
   robots: { index: false, follow: false },
 };
 
