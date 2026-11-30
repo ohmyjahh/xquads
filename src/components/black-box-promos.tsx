@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, X } from "lucide-react";
-import { LINK_DA_CAMPANHA } from "@/lib/blackbox-campanha";
+import { LINK_DA_CAMPANHA, campanhaNoAr } from "@/lib/blackbox-campanha";
 
 const DEADLINE = new Date("2026-11-27T00:00:00-03:00").getTime();
 
@@ -269,19 +269,28 @@ function PromoModal({
   );
 }
 
-/**
- * `somenteTempo` limita a UMA aparição por página: sem os gatilhos de rolagem e de saída.
- * Usado no automático das 107 páginas; as 9 páginas -bf seguem com os três gatilhos.
- */
-export function BlackBoxPromos({
-  slug,
-  delayMs = 6000,
-  somenteTempo = false,
-}: {
+type BlackBoxPromosProps = {
   slug: string;
   delayMs?: number;
   somenteTempo?: boolean;
-}) {
+};
+
+/**
+ * `somenteTempo` limita a UMA aparição por página: sem os gatilhos de rolagem e de saída.
+ * Usado no automático das 107 páginas; as 9 páginas -bf seguem com os três gatilhos.
+ *
+ * Story 108: fora da campanha (`campanhaNoAr()` falso) não monta nada — nem modal, nem
+ * canto do celular, nem os listeners. A trava fica neste invólucro, sem hooks, para não
+ * quebrar a ordem dos hooks do componente interno. Sem diferença de hidratação: o interno
+ * não gera DOM no primeiro render (modal fechado, canto oculto), então servidor e cliente
+ * produzem o mesmo vazio mesmo que discordem da data.
+ */
+export function BlackBoxPromos(props: BlackBoxPromosProps) {
+  if (!campanhaNoAr()) return null;
+  return <BlackBoxPromosAtivo {...props} />;
+}
+
+function BlackBoxPromosAtivo({ slug, delayMs = 6000, somenteTempo = false }: BlackBoxPromosProps) {
   const [modal, setModal] = useState<"time" | "scroll" | "exit" | null>(null);
   const [corner, setCorner] = useState(false);
   const cornerDismissed = useRef(false);
