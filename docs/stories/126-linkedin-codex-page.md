@@ -102,3 +102,4 @@ Isca para quem quer usar IA no LinkedIn, com um conteúdo útil e honesto sobre 
 | Data | Autor | Alteração |
 |---|---|---|
 | 2026-12-02 | Isca (agente) | Story criada antes do código. Status Draft |
+| 2026-12-02 | Isca (agente) | ACs 2, 4 e 5 substituídos pela Story 128 (ajuste pedido pelo dono: aviso único no rodapé, prompts fiéis ao vídeo) |
