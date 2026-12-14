@@ -28,3 +28,7 @@ e "como desligar o Muse do WhatsApp" (CTA DESLIGAR) como página única de Muse.
 - [x] Rota `/museguia` com LeadGate (5 campos), conteúdo liberado após o envio
 - [x] 4 pedidos, repetição semanal, 20 ideias, tabela "o que o Muse faz hoje no Brasil", cuidados
 - [x] lint e build sem erro; teste local do formulário; push e 200 em produção
+
+## Ajuste (14/12/2026, pedido do Rafa via Iron)
+O Rafa testou: o Muse analisa o Instagram dele e de concorrentes normalmente. A tabela "o que o Muse faz hoje no Brasil", as ressalvas ("não confirmado", "teste primeiro") e a seção de cuidados foram removidas;
+a página apresenta os 4 pedidos como funcionais (fonte: teste do próprio Rafa), mantém o plano B como dica opcional e uma linha neutra de boas práticas (não dar senha). Nenhum recurso novo foi acrescentado.

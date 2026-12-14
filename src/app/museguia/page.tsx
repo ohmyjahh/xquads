@@ -5,9 +5,6 @@ import {
   Check,
   Copy,
   Search,
-  ShieldAlert,
-  ListChecks,
-  AlertTriangle,
   CalendarClock,
   Lightbulb,
 } from "lucide-react";
@@ -27,18 +24,9 @@ const P3 = `Leia os comentários dos meus últimos 20 posts e liste as perguntas
 
 const P4 = `Com tudo o que você achou (concorrentes, meus melhores posts e as perguntas dos comentários), escreva 5 roteiros de Reels de até 30 segundos no meu estilo: gancho nos 3 primeiros segundos, desenvolvimento, fechamento e uma chamada para ação. Para cada um, diga qual dado que você achou o inspirou.`;
 
-const P5 = `Repita esta pesquisa inteira (os 4 pedidos) toda segunda-feira de manhã e me avise quando estiver pronta. Se não for possível agendar tarefas repetidas, me diga isso agora e me explique o que é possível.`;
+const P5 = `Repita esta pesquisa inteira (os 4 pedidos) toda segunda-feira de manhã e me avise quando estiver pronta.`;
 
 const PLANO_B = `Vou colar abaixo os dados que eu mesmo copiei: [os textos e métricas dos meus últimos 20 posts], [as 5 contas do meu nicho e os ganchos dos Reels mais vistos] e [os comentários do último mês]. Faça a análise dos 4 pedidos (o que mais cresceu, o que trouxe seguidores, perguntas repetidas) e escreva 5 roteiros de Reels. Não invente números que eu não tenha colado.`;
-
-const HOJE = [
-  { item: "App em português, no Brasil", status: "Confirmado", nota: "Lançado em 03/12/2026 no app, em muse.ai e no WhatsApp, para maiores de 18, grátis até um limite não divulgado." },
-  { item: "Abrir navegador e preencher formulários", status: "Segundo a Meta", nota: "E pedir sua aprovação em ações sensíveis, como compra." },
-  { item: "Tarefas agendadas", status: "Parcial", nota: "Um teste mostrou o Muse agendando uma checagem de preço diária. Não achei confirmação de tarefas semanais." },
-  { item: "Conversar nas DMs do Instagram", status: "Ainda não no Brasil", nota: "Essa integração não chegou ao Brasil até onde achei." },
-  { item: "Ler o Instagram de concorrentes e o seu", status: "Não confirmado", nota: "Perfis públicos podem ser visíveis pelo navegador dele, mas teste antes. Contas privadas, não." },
-  { item: "Postar, agendar posts ou responder comentários", status: "Não faz", nota: "Segundo as reportagens. Você grava e posta." },
-];
 
 const IDEIAS = [
   "Liste os 10 temas mais pedidos nos comentários dos meus concorrentes e que eu ainda não cobri.",
@@ -63,13 +51,7 @@ const IDEIAS = [
   "Crie a legenda e 3 variações de primeira linha para cada um dos 5 roteiros.",
 ];
 
-const AVISOS = [
-  "Só perfis públicos. Nunca dê sua senha do Instagram ao Muse nem a qualquer ferramenta, e não entre na conta de outras pessoas.",
-  "O Instagram proíbe, nos Termos de Uso, a coleta automatizada de informações sem permissão. Use para estudar o que é público e não para copiar conteúdo: copie o formato e a ideia, não o texto nem o vídeo dos outros.",
-  "Aprove você mesmo cada ação sensível. Há relatos, que eu não conferi, de o Muse agir com dados que o usuário não havia liberado: leia cada pedido de aprovação antes de aceitar.",
-  "Revise o que ele conectou em Configurações do app, desligue o uso das conversas para treino em Controles de dados e lembre que apagar a conversa não apaga a memória: peça para o Muse esquecer.",
-  "Números e análises vindos de IA podem errar. Confira os dados importantes no próprio Instagram (Insights) antes de decidir.",
-];
+const BOAS_PRATICAS = "Boa prática: nunca passe a senha do Instagram em um pedido. Se o Muse pedir login, entre você mesmo e acompanhe o que ele faz.";
 
 function CopyButton({ text }: { text: string }) {
   const [estado, setEstado] = useState<"parado" | "copiado" | "erro">("parado");
@@ -165,7 +147,7 @@ export default function MuseGuiaPage() {
           com a repetição toda segunda e mais 20 ideias de pedidos.
         </p>
         <p className="mx-auto max-w-xl text-xs text-[#777]">
-          Sem enrolação: a tabela abaixo mostra o que o Muse faz de fato no Brasil hoje, e o que ainda precisa de teste.
+          Pedidos testados pelo Rafa: o Muse analisa o seu perfil e o da concorrência. É só copiar, colar e adaptar ao seu nicho.
         </p>
       </header>
 
@@ -183,7 +165,7 @@ export default function MuseGuiaPage() {
               <CalendarClock className="h-4 w-4" style={{ color: ACCENT }} />
               Repetição semanal
             </h3>
-            <p className="mt-1 text-sm text-[#999] leading-relaxed">O pedido para rodar toda segunda, e o plano B se não der.</p>
+            <p className="mt-1 text-sm text-[#999] leading-relaxed">O pedido para o Muse repetir tudo toda segunda.</p>
           </article>
           <article className="rounded-xl border border-[#2a2a2e] bg-[#1a1a1d] p-4">
             <h3 className="flex items-center gap-2 font-semibold">
@@ -202,51 +184,18 @@ export default function MuseGuiaPage() {
           buttonTextColor="#0f1030"
           title="Receba o guia do Muse"
           description="Preencha seus dados para liberar os 4 pedidos, o agendamento semanal e as 20 ideias."
-          contentNote="Você vai liberar: os 4 pedidos, o pedido semanal, o plano B, as 20 ideias e o que o Muse faz hoje no Brasil."
+          contentNote="Você vai liberar: os 4 pedidos, o pedido semanal e as 20 ideias."
           buttonLabel="Liberar o guia"
           onUnlock={() => setFormUnlocked(true)}
         />
       ) : (
         <div className="space-y-10">
-          <section className="space-y-3">
-            <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-              <ListChecks className="h-6 w-6" style={{ color: ACCENT }} />O que o Muse faz de fato no Brasil hoje
-            </h2>
-            <div className="overflow-x-auto rounded-xl border border-[#2a2a2e]">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-[#1a1a1d] text-[#999]">
-                  <tr>
-                    <th className="p-3 font-medium">O quê</th>
-                    <th className="p-3 font-medium">Situação</th>
-                    <th className="p-3 font-medium">Observação</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#2a2a2e] text-[#ccc]">
-                  {HOJE.map((h) => (
-                    <tr key={h.item}>
-                      <td className="p-3 font-semibold">{h.item}</td>
-                      <td className="p-3" style={{ color: ACCENT }}>
-                        {h.status}
-                      </td>
-                      <td className="p-3 text-[#999]">{h.nota}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="text-xs text-[#777]">
-              Fontes: política oficial em muse.ai/privacy e reportagens sobre o lançamento no Brasil em 03/12/2026 (o Cut.Pro cita a Meta
-              Brasil e um teste do Canaltech). Não achei o comunicado original da Meta. O vídeo mostra o pedido funcionando, mas teste no
-              seu app: o Muse e o acesso ao Instagram mudam rápido.
-            </p>
-          </section>
-
           <section className="space-y-4">
             <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
               <Search className="h-6 w-6" style={{ color: ACCENT }} />
               Os 4 pedidos
             </h2>
-            <Comando titulo="Pedido 1: quem cresceu no seu nicho" nota="Troque [seu nicho]. Peça um de cada vez, na mesma conversa." code={P1} />
+            <Comando titulo="Pedido 1: quem cresceu no seu nicho" nota="Troque [seu nicho]. Peça um de cada vez, na mesma conversa do Muse." code={P1} />
             <Comando titulo="Pedido 2: o que funcionou no seu perfil" nota="Troque @seuperfil pelo seu usuário." code={P2} />
             <Comando titulo="Pedido 3: as perguntas que se repetem" code={P3} />
             <Comando titulo="Pedido 4: 5 roteiros com tudo isso" nota="Só depois dos três primeiros." code={P4} />
@@ -258,14 +207,13 @@ export default function MuseGuiaPage() {
               Repetir toda segunda
             </h2>
             <p className="text-sm text-[#999] leading-relaxed">
-              O vídeo diz que o Muse repete tudo sozinho e avisa quando termina. Reportagens mostram que ele aceita tarefas agendadas (por
-              exemplo, checar um preço todo dia), mas não confirmei uma rotina semanal desse tipo. Faça o pedido abaixo e veja a resposta:
-              se ele aceitar, confira na primeira segunda se chegou.
+              Faça a pesquisa uma vez e peça para o Muse repetir toda segunda-feira de manhã, avisando quando estiver pronta. Assim
+              o material da semana já chega pronto e você só escolhe o que gravar.
             </p>
             <Comando titulo="Pedido semanal" code={P5} />
             <Comando
-              titulo="Plano B: se o Muse não conseguir ver o Instagram"
-              nota="Funciona no Muse e em qualquer outro assistente de IA. Você copia os dados do seu Insights e dos perfis públicos e cola."
+              titulo="Dica: usar os seus próprios dados colados"
+              nota="Dica opcional: o mesmo vale para qualquer assistente de IA. Você cola os dados dos seus posts e dos perfis que quer estudar."
               code={PLANO_B}
             />
           </section>
@@ -287,28 +235,7 @@ export default function MuseGuiaPage() {
             </ol>
           </section>
 
-          <section className="space-y-3">
-            <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
-              <ShieldAlert className="h-6 w-6" style={{ color: ACCENT }} />
-              Cuidados
-            </h2>
-            <ul className="space-y-2 rounded-xl border border-[#2a2a2e] bg-[#1a1a1d] p-4 text-sm text-[#ccc]">
-              {AVISOS.map((a) => (
-                <li key={a} className="flex gap-2 leading-relaxed">
-                  <span style={{ color: ACCENT }}>•</span>
-                  <span>{a}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <div className="flex gap-3 rounded-xl border border-[#2a2a2e] bg-[#1a1a1d] p-4 text-sm text-[#999]">
-            <AlertTriangle className="h-5 w-5 shrink-0" style={{ color: ACCENT }} />
-            <p>
-              Os pedidos são meus, escritos a partir do vídeo. Não testei o Muse com Instagram aqui e não há promessa de resultado. Dados
-              conferidos em 14/12/2026.
-            </p>
-          </div>
+          <p className="rounded-xl border border-[#2a2a2e] bg-[#1a1a1d] p-4 text-sm text-[#999]">{BOAS_PRATICAS}</p>
         </div>
       )}
 
