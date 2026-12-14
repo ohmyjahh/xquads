@@ -53,6 +53,67 @@ const IDEIAS = [
 
 const BOAS_PRATICAS = "Boa prática: nunca passe a senha do Instagram em um pedido. Se o Muse pedir login, entre você mesmo e acompanhe o que ele faz.";
 
+const QUINZE = [
+  ["Responder as mensagens diretas", "Leia as minhas mensagens diretas novas e escreva uma resposta curta e simpática para cada uma, no meu tom de voz. Me mostre antes de enviar."],
+  ["Responder o WhatsApp", "Veja as mensagens que chegaram no meu WhatsApp hoje e prepare as respostas. Me mostre antes de enviar."],
+  ["Clonar a sua voz", "Quero criar uma versão da minha voz para narrar meus vídeos. Me explique o que preciso gravar e como configurar."],
+  ["Responder os e-mails", "Leia os e-mails não respondidos de hoje, separe os urgentes e escreva um rascunho de resposta para cada um."],
+  ["Fazer as publicações de Instagram", "Monte as legendas, hashtags e o melhor horário para os meus 3 próximos posts sobre [tema]."],
+  ["Analisar o seu perfil e o dos concorrentes", "Analise o meu perfil e o de 3 concorrentes do meu nicho e liste os ganchos que mais funcionam, para eu adaptar."],
+  ["Encontrar conteúdo viral", "Encontre 10 conteúdos que viralizaram esta semana no meu nicho e me diga o que eles têm em comum."],
+  ["Criar carrosséis", "Crie um carrossel de 8 slides sobre [tema]: capa com gancho, um ponto por slide e chamada para ação no final."],
+  ["Agendar reuniões", "Encontre um horário livre esta semana na minha agenda e prepare o convite para uma reunião de 30 minutos com [nome]."],
+  ["Criar páginas web", "Crie uma página simples para [o meu serviço], com título, benefícios, depoimentos e um botão de contato."],
+  ["Fazer orçamentos", "Monte um orçamento para [o serviço], com itens, valores, prazo e condições de pagamento, pronto para enviar."],
+  ["Fazer compras online", "Compare 3 opções de [produto] até R$ [valor] e me mostre antes de comprar."],
+  ["Gerenciar campanhas de anúncios", "Revise as minhas campanhas de anúncios, diga o que está caro e o que está funcionando e sugira 3 ajustes."],
+  ["Planejar viagens", "Planeje uma viagem de [X] dias para [destino] com roteiro por dia, hospedagem e orçamento total."],
+  ["Organizar o Google Drive", "Organize o meu Google Drive: proponha uma estrutura de pastas e uma regra de nomes, e me mostre antes de mover qualquer arquivo."],
+];
+
+const QUARENTA = [
+  "Resumir um e-mail longo em 3 linhas e dizer o que preciso responder.",
+  "Escrever um e-mail de cobrança educado para um cliente atrasado.",
+  "Preparar a pauta de uma reunião e o resumo depois dela.",
+  "Montar a minha agenda da semana por prioridade.",
+  "Criar uma lista de tarefas do dia a partir das minhas anotações.",
+  "Escrever o roteiro de um vídeo de 30 segundos sobre [tema].",
+  "Criar 10 ideias de Reels para o meu nicho.",
+  "Escrever 5 legendas diferentes para a mesma foto.",
+  "Sugerir 20 hashtags do meu nicho, divididas por tamanho.",
+  "Responder um comentário difícil com educação.",
+  "Escrever a minha biografia do Instagram em 3 versões.",
+  "Criar um calendário de conteúdo do mês.",
+  "Transformar um texto longo em um carrossel.",
+  "Transformar um carrossel em um roteiro de vídeo.",
+  "Criar uma sequência de 5 stories para vender [produto].",
+  "Escrever um texto de vendas curto para [produto].",
+  "Criar uma proposta comercial de 1 página.",
+  "Montar um contrato simples de prestação de serviço para eu revisar com um profissional.",
+  "Escrever uma mensagem de follow-up para quem pediu orçamento e sumiu.",
+  "Criar respostas prontas para as 10 perguntas mais comuns dos meus clientes.",
+  "Montar uma tabela de preços com 3 pacotes.",
+  "Pesquisar 5 concorrentes e comparar preço, oferta e diferencial.",
+  "Pesquisar o melhor [produto] para o meu caso e justificar.",
+  "Comparar 3 ferramentas e dizer qual faz mais sentido para mim.",
+  "Criar um planejamento de estudos de 30 dias sobre [assunto].",
+  "Explicar um assunto difícil como se eu tivesse 10 anos.",
+  "Resumir um artigo ou PDF que eu colar.",
+  "Traduzir um texto mantendo o tom natural.",
+  "Revisar um texto meu e corrigir erros sem mudar o meu jeito.",
+  "Criar um cardápio semanal de refeições com a lista de compras.",
+  "Montar um treino de 4 semanas para o meu nível.",
+  "Planejar o orçamento do mês com as minhas despesas.",
+  "Montar uma lista de presentes por faixa de preço para [pessoa].",
+  "Planejar uma festa: lista de convidados, tarefas e custos.",
+  "Criar o roteiro de um fim de semana na cidade [destino].",
+  "Montar uma checklist de mala para a viagem.",
+  "Preparar perguntas para uma entrevista de emprego e as respostas.",
+  "Escrever um currículo e uma carta de apresentação.",
+  "Escrever o discurso de um brinde ou de uma apresentação.",
+  "Criar um passo a passo para eu repetir uma tarefa do meu trabalho todo dia.",
+];
+
 function CopyButton({ text }: { text: string }) {
   const [estado, setEstado] = useState<"parado" | "copiado" | "erro">("parado");
 
@@ -183,8 +244,8 @@ export default function MuseGuiaPage() {
           accent={ACCENT}
           buttonTextColor="#0f1030"
           title="Receba o guia do Muse"
-          description="Preencha seus dados para liberar os 4 pedidos, o agendamento semanal e as 20 ideias."
-          contentNote="Você vai liberar: os 4 pedidos, o pedido semanal e as 20 ideias."
+          description="Preencha seus dados para liberar os 4 pedidos, o agendamento semanal, as 20 ideias, as 15 coisas e mais 40 pedidos."
+          contentNote="Você vai liberar: os 4 pedidos, o pedido semanal, as 20 ideias, as 15 coisas e mais 40 pedidos."
           buttonLabel="Liberar o guia"
           onUnlock={() => setFormUnlocked(true)}
         />
@@ -225,6 +286,34 @@ export default function MuseGuiaPage() {
             </h2>
             <ol className="space-y-2 rounded-xl border border-[#2a2a2e] bg-[#1a1a1d] p-4 text-sm text-[#ccc]">
               {IDEIAS.map((t, i) => (
+                <li key={t} className="flex gap-3 leading-relaxed">
+                  <span className="font-mono" style={{ color: ACCENT }}>
+                    {i + 1}.
+                  </span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section id="15" className="scroll-mt-6 space-y-4">
+            <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
+              <Lightbulb className="h-6 w-6" style={{ color: ACCENT }} />
+              15 coisas para pedir ao Muse
+            </h2>
+            <p className="text-sm text-[#999]">Copie o pedido, troque o que está entre colchetes e cole no Muse.</p>
+            {QUINZE.map(([t, c], i) => (
+              <Comando key={t} titulo={`${i + 1}. ${t}`} code={c} />
+            ))}
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="flex items-center gap-2 text-2xl font-bold tracking-tight">
+              <Lightbulb className="h-6 w-6" style={{ color: ACCENT }} />
+              Outras 40 coisas para pedir
+            </h2>
+            <ol className="space-y-2 rounded-xl border border-[#2a2a2e] bg-[#1a1a1d] p-4 text-sm text-[#ccc]">
+              {QUARENTA.map((t, i) => (
                 <li key={t} className="flex gap-3 leading-relaxed">
                   <span className="font-mono" style={{ color: ACCENT }}>
                     {i + 1}.
