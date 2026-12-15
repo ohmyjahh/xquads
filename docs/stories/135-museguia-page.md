@@ -32,6 +32,3 @@ e "como desligar o Muse do WhatsApp" (CTA DESLIGAR) como página única de Muse.
 ## Ajuste (14/12/2026, pedido do Rafa via Iron)
 O Rafa testou: o Muse analisa o Instagram dele e de concorrentes normalmente. A tabela "o que o Muse faz hoje no Brasil", as ressalvas ("não confirmado", "teste primeiro") e a seção de cuidados foram removidas;
 a página apresenta os 4 pedidos como funcionais (fonte: teste do próprio Rafa), mantém o plano B como dica opcional e uma linha neutra de boas práticas (não dar senha). Nenhum recurso novo foi acrescentado.
-
-## Atualização 14/12/2026 (roteiro 9, CTA "15")
-Acrescentadas à `/museguia` a seção `#15` ("15 coisas para pedir ao Muse", pedidos copiáveis) e "Outras 40 coisas para pedir" (lista prática de pedidos), mesmo tom positivo, sem tabela de alerta. Lista das 15 vem do roteiro 9; os 40 são pedidos práticos genéricos.
